@@ -1,0 +1,61 @@
+{
+  "completed_at_utc": "2026-11-25T08:37:07.225056+00:00",
+  "study_status": "exploratory/comparative; not an independent blind holdout",
+  "metric_trace_verification": {
+    "status": "passed",
+    "groups_verified": 16,
+    "prediction_rows_verified": 397296,
+    "tolerance": 5e-09,
+    "maximum_absolute_differences": {
+      "accuracy": 4.911593354250954e-11,
+      "balanced_accuracy": 4.74141836903641e-11,
+      "macro_f1": 4.528932784353401e-11,
+      "weighted_f1": 4.917954932182056e-11,
+      "mitm_precision": 4.285716226348768e-11,
+      "mitm_recall": 4.6979864443130737e-11,
+      "mitm_f1": 4.276723419849304e-11,
+      "normal_to_attack_fpr": 4.545454290738604e-11,
+      "classwise_precision": 4.8187676071620444e-11,
+      "classwise_recall": 4.9877546537402395e-11,
+      "classwise_f1": 4.939482156629538e-11
+    }
+  },
+  "sources": {
+    "ablation_metrics.csv": "90d160e7011bdffb2c5c0ac9f6ada70ef96cb22276e00ab443e159264a6f4eb4",
+    "ablation_classwise_metrics.csv": "29a767f6dd4168d2870fd6abb46c8b6ad837c7c00147ac9fd2933883d0d7c2cb",
+    "ablation_predictions.csv": "907f25ff4a133e1a94b60a5e1ca33a668581dfca17276b40344494d5c4e7c8ea"
+  },
+  "latency_protocol": {
+    "batch": "all rows in the unchanged fixed test partition",
+    "rows_per_batch": 24831,
+    "warmup_runs": 1,
+    "measured_repeats": 5,
+    "clock": "time.perf_counter (monotonic)",
+    "summary": "median, mean, sample standard deviation, min, max, and IQR",
+    "model_loading_timed_separately": true,
+    "claim_limit": "same-machine comparative benchmark, not deployment throughput"
+  },
+  "package_versions": {
+    "python": "3.12.15",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.6.0"
+  },
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "processor": "arm",
+    "logical_cpu_count": 14
+  },
+  "outputs": {
+    "latency_measurements": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/latency_measurements.csv",
+    "latency_summary": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/latency_summary.csv",
+    "fixed_test_comparison": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/fixed_test_comparison.csv",
+    "difficult_class_metrics": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/difficult_class_metrics.csv",
+    "normal_to_attack_false_alarms": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/normal_to_attack_false_alarms.csv",
+    "mitm_prediction_breakdown": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/mitm_prediction_breakdown.csv",
+    "stage3_stage4_f5_parity": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/stage3_stage4_f5_parity.csv"
+  }
+}

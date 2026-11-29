@@ -1,0 +1,413 @@
+{
+  "completed_at_utc": "2026-11-25T09:06:09.615867+00:00",
+  "study_status": "exploratory/comparative; fixed test was previously examined",
+  "purpose": "Add professor-suggested Random Forest without changing Stage 1-4",
+  "selection_policy": "prespecified untuned forest; no test-led tuning",
+  "test_predictions_per_frozen_configuration": 1,
+  "data": {
+    "raw_rows": 211043,
+    "deduplicated_rows": 190474,
+    "fixed_split_sizes": {
+      "train": 140812,
+      "validation": 24831,
+      "test": 24831
+    },
+    "dataset_sha256": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974",
+    "split_assignment_sha256": "41f101ad61c3fa7bdc8b7c5f44249200ac01cfc72e74442495483a281dcb5e23"
+  },
+  "random_seed": 42,
+  "feature_configurations": {
+    "F5": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes"
+    ],
+    "F5_PROTO": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "proto"
+    ],
+    "F5_STATE": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "conn_state"
+    ],
+    "F7": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "proto",
+      "conn_state"
+    ]
+  },
+  "random_forest_settings": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "model_metadata": [
+    {
+      "model": "Random_Forest",
+      "feature_set": "F5",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes"
+      ],
+      "encoded_feature_count": 5,
+      "category_mapping": {},
+      "training_rows": 140812,
+      "training_seconds": 12.604525750008179,
+      "model_path": "models/stage5_random_forest/Random_Forest_F5.joblib",
+      "model_size_bytes": 27510042,
+      "classifier_settings": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "n_estimators": 300,
+      "forest_total_nodes": 1224216,
+      "forest_mean_depth": 36.23,
+      "forest_max_depth": 47,
+      "forest_mean_leaves": 2040.86
+    },
+    {
+      "model": "Random_Forest",
+      "feature_set": "F5_PROTO",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto_icmp",
+        "proto_tcp",
+        "proto_udp"
+      ],
+      "encoded_feature_count": 8,
+      "category_mapping": {
+        "categories": {
+          "proto": [
+            "icmp",
+            "tcp",
+            "udp"
+          ]
+        },
+        "imputation_values": {
+          "proto": "tcp"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 10.503453874989646,
+      "model_path": "models/stage5_random_forest/Random_Forest_F5_PROTO.joblib",
+      "model_size_bytes": 27711961,
+      "classifier_settings": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "n_estimators": 300,
+      "forest_total_nodes": 1248952,
+      "forest_mean_depth": 36.626666666666665,
+      "forest_max_depth": 53,
+      "forest_mean_leaves": 2082.0866666666666
+    },
+    {
+      "model": "Random_Forest",
+      "feature_set": "F5_STATE",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "conn_state"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "conn_state_OTH",
+        "conn_state_REJ",
+        "conn_state_RSTO",
+        "conn_state_RSTOS0",
+        "conn_state_RSTR",
+        "conn_state_RSTRH",
+        "conn_state_S0",
+        "conn_state_S1",
+        "conn_state_S2",
+        "conn_state_S3",
+        "conn_state_SF",
+        "conn_state_SH",
+        "conn_state_SHR"
+      ],
+      "encoded_feature_count": 18,
+      "category_mapping": {
+        "categories": {
+          "conn_state": [
+            "OTH",
+            "REJ",
+            "RSTO",
+            "RSTOS0",
+            "RSTR",
+            "RSTRH",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "SF",
+            "SH",
+            "SHR"
+          ]
+        },
+        "imputation_values": {
+          "conn_state": "S0"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 10.375212624989217,
+      "model_path": "models/stage5_random_forest/Random_Forest_F5_STATE.joblib",
+      "model_size_bytes": 26448748,
+      "classifier_settings": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "n_estimators": 300,
+      "forest_total_nodes": 1193866,
+      "forest_mean_depth": 38.03666666666667,
+      "forest_max_depth": 50,
+      "forest_mean_leaves": 1990.2766666666666
+    },
+    {
+      "model": "Random_Forest",
+      "feature_set": "F7",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto",
+        "conn_state"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto_icmp",
+        "proto_tcp",
+        "proto_udp",
+        "conn_state_OTH",
+        "conn_state_REJ",
+        "conn_state_RSTO",
+        "conn_state_RSTOS0",
+        "conn_state_RSTR",
+        "conn_state_RSTRH",
+        "conn_state_S0",
+        "conn_state_S1",
+        "conn_state_S2",
+        "conn_state_S3",
+        "conn_state_SF",
+        "conn_state_SH",
+        "conn_state_SHR"
+      ],
+      "encoded_feature_count": 21,
+      "category_mapping": {
+        "categories": {
+          "proto": [
+            "icmp",
+            "tcp",
+            "udp"
+          ],
+          "conn_state": [
+            "OTH",
+            "REJ",
+            "RSTO",
+            "RSTOS0",
+            "RSTR",
+            "RSTRH",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "SF",
+            "SH",
+            "SHR"
+          ]
+        },
+        "imputation_values": {
+          "proto": "tcp",
+          "conn_state": "S0"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 9.902003957977286,
+      "model_path": "models/stage5_random_forest/Random_Forest_F7.joblib",
+      "model_size_bytes": 26112565,
+      "classifier_settings": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "n_estimators": 300,
+      "forest_total_nodes": 1182238,
+      "forest_mean_depth": 37.026666666666664,
+      "forest_max_depth": 54,
+      "forest_mean_leaves": 1970.8966666666668
+    }
+  ],
+  "frozen_at_utc": "2026-11-25T09:06:08.324663+00:00",
+  "package_versions": {
+    "python": "3.12.15",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.6.0"
+  },
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "processor": "arm",
+    "logical_cpu_count": 14
+  },
+  "command": "src/11_random_forest_ablation.py --output-dir results/stage5_random_forest --model-dir models/stage5_random_forest",
+  "protected_stage1_to_stage4_sha256_before_and_after": {
+    "data/train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974",
+    "results/fixed_split_assignments.csv": "41f101ad61c3fa7bdc8b7c5f44249200ac01cfc72e74442495483a281dcb5e23",
+    "results/baseline_metrics.csv": "b34a85032925a79a42559452c205ae3e46f92cc88a109192e3f7ad8d53ae1d26",
+    "results/stage4/ablation_metrics.csv": "90d160e7011bdffb2c5c0ac9f6ada70ef96cb22276e00ab443e159264a6f4eb4",
+    "results/stage4/ablation_predictions.csv": "907f25ff4a133e1a94b60a5e1ca33a668581dfca17276b40344494d5c4e7c8ea",
+    "models/Decision_Tree_five_features.joblib": "02c8d4f04e511105b4b2cef650aaf41f7abfaa95807d6a00811a26ec1f089140",
+    "models/kNN_five_features.joblib": "dbb5d1d839d49695fb1764a5f8eb3ab060a38b0fe69066ca078e4d5727e5f3b0",
+    "figures/stage4/chart_provenance.json": "9ab88235bbb8af87a0456101bdded6f48d74d37b94b84ed3ca168ae84bd009f3",
+    "models/stage4/Decision_Tree_F5.joblib": "10c7998e4c14ca7285caf6423a8af2865acd0013c65b108c5ab0bd2f7605d0ce",
+    "models/stage4/Decision_Tree_F5_PROTO.joblib": "b97f43017d2ab5645096a23c7d1255ae2e0b2f689c8af52735a5f77b24f3ca72",
+    "models/stage4/Decision_Tree_F5_STATE.joblib": "8b43fb6c25c40339c6af81a1a12f71ef410cc08e6f5d8fe954c8fc29c4b99686",
+    "models/stage4/Decision_Tree_F7.joblib": "fa9a6689d84c5f8078162809e0ec78b44b287ed01bb4eff177baed33f6f61806",
+    "models/stage4/kNN_F5.joblib": "7edbdfdc351e9b70dfafd9d74cd54ae32139a2e4c53a32da4a1f7045ffada3ee",
+    "models/stage4/kNN_F5_PROTO.joblib": "4bcaf3faf79bfbd79ff7139ac4d857423a6f0af2ac30886fb843a15ac581f290",
+    "models/stage4/kNN_F5_STATE.joblib": "add3d1f1e0036db93b47252ccddf5965d4b98fbcacf93961fd02966fd9ef1555",
+    "models/stage4/kNN_F7.joblib": "49c88db98cf0a856ba73d5f866658b12dbed7a464546ee70aeef7732ce504658"
+  },
+  "outputs": {
+    "metrics": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage5_random_forest/random_forest_metrics.csv",
+    "classwise": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage5_random_forest/random_forest_classwise_metrics.csv",
+    "predictions": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage5_random_forest/random_forest_predictions.csv",
+    "encoded_importances": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage5_random_forest/random_forest_encoded_importances.csv",
+    "grouped_importances": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage5_random_forest/random_forest_grouped_importances.csv",
+    "frozen_settings": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage5_random_forest/random_forest_frozen_settings.json"
+  }
+}

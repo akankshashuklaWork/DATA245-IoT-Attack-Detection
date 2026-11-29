@@ -1,0 +1,72 @@
+{
+  "completed_at_utc": "2026-11-25T08:39:52.829713+00:00",
+  "seeds": [
+    42,
+    7,
+    17,
+    23,
+    29,
+    41,
+    73,
+    101,
+    202,
+    313
+  ],
+  "n_runs": 10,
+  "feature_configurations": {
+    "F5": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes"
+    ],
+    "F5_PROTO": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "proto"
+    ],
+    "F5_STATE": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "conn_state"
+    ],
+    "F7": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "proto",
+      "conn_state"
+    ]
+  },
+  "algorithms": [
+    "Decision_Tree",
+    "kNN"
+  ],
+  "matched_design": "identical train/validation/test row indexes for all eight combinations within a seed",
+  "split_design": "70/15/15 group-majority-label stratification; groups are exact F5 hashes",
+  "interpretation": "split sensitivity on overlapping observations; not independent cross-environment validation and not repeated blind tests",
+  "dataset_sha256": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974",
+  "package_versions": {
+    "python": "3.12.15",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.6.0"
+  },
+  "outputs": {
+    "metrics": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/stability_metrics.csv",
+    "classwise": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/stability_classwise_metrics.csv",
+    "paired_deltas": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/stability_paired_deltas.csv",
+    "summary": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/stability_summary.csv",
+    "split_sizes": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/stability_split_sizes.csv"
+  }
+}
