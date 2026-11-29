@@ -1,0 +1,11 @@
+actual\predicted,backdoor,ddos,dos,injection,mitm,normal,password,ransomware,scanning,xss
+backdoor,2670,0,0,0,0,1,0,0,0,2
+ddos,0,2807,4,24,2,4,0,0,0,15
+dos,0,3,2658,6,13,6,3,1,22,1
+injection,0,29,10,2756,5,3,0,2,6,41
+mitm,0,1,10,3,111,9,11,0,3,1
+normal,1,7,3,8,4,5967,3,2,0,11
+password,0,3,7,2,13,1,2806,0,1,4
+ransomware,0,0,0,0,0,0,0,2068,0,37
+scanning,0,0,32,9,9,4,2,1,873,2
+xss,4,26,8,64,1,5,11,134,0,1455

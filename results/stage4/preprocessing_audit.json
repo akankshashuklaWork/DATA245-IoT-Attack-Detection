@@ -1,0 +1,159 @@
+{
+  "study_status": "exploratory/comparative; the fixed test split was examined in Stage 3",
+  "dataset_path": "data/train_test_network.csv",
+  "dataset_sha256": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974",
+  "deduplicated_rows": 190474,
+  "split_sizes": {
+    "train": 140812,
+    "validation": 24831,
+    "test": 24831
+  },
+  "unique_five_feature_patterns": 92347,
+  "five_feature_group_disjoint": true,
+  "seven_feature_group_disjoint": true,
+  "target": "type",
+  "feature_configurations": {
+    "F5": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes"
+    ],
+    "F5_PROTO": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "proto"
+    ],
+    "F5_STATE": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "conn_state"
+    ],
+    "F7": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "proto",
+      "conn_state"
+    ]
+  },
+  "categorical_audit": {
+    "proto": {
+      "train": {
+        "rows": 140812,
+        "missing": 0,
+        "observed_category_count": 3,
+        "observed_categories": [
+          "icmp",
+          "tcp",
+          "udp"
+        ],
+        "unknown_vs_train": []
+      },
+      "validation": {
+        "rows": 24831,
+        "missing": 0,
+        "observed_category_count": 3,
+        "observed_categories": [
+          "icmp",
+          "tcp",
+          "udp"
+        ],
+        "unknown_vs_train": []
+      },
+      "test": {
+        "rows": 24831,
+        "missing": 0,
+        "observed_category_count": 3,
+        "observed_categories": [
+          "icmp",
+          "tcp",
+          "udp"
+        ],
+        "unknown_vs_train": []
+      }
+    },
+    "conn_state": {
+      "train": {
+        "rows": 140812,
+        "missing": 0,
+        "observed_category_count": 13,
+        "observed_categories": [
+          "OTH",
+          "REJ",
+          "RSTO",
+          "RSTOS0",
+          "RSTR",
+          "RSTRH",
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "SF",
+          "SH",
+          "SHR"
+        ],
+        "unknown_vs_train": []
+      },
+      "validation": {
+        "rows": 24831,
+        "missing": 0,
+        "observed_category_count": 13,
+        "observed_categories": [
+          "OTH",
+          "REJ",
+          "RSTO",
+          "RSTOS0",
+          "RSTR",
+          "RSTRH",
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "SF",
+          "SH",
+          "SHR"
+        ],
+        "unknown_vs_train": []
+      },
+      "test": {
+        "rows": 24831,
+        "missing": 0,
+        "observed_category_count": 13,
+        "observed_categories": [
+          "OTH",
+          "REJ",
+          "RSTO",
+          "RSTOS0",
+          "RSTR",
+          "RSTRH",
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "SF",
+          "SH",
+          "SHR"
+        ],
+        "unknown_vs_train": []
+      }
+    }
+  },
+  "preprocessing_fit_scope": "training rows only (inside scikit-learn pipelines)",
+  "package_versions": {
+    "python": "3.12.15",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.6.0"
+  }
+}

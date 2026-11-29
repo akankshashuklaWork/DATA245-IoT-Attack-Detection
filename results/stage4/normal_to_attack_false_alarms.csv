@@ -1,0 +1,9 @@
+model,feature_set,normal_rows,normal_to_attack_false_alarms,normal_to_attack_fpr,actual_attack_rows,missed_actual_attacks,definition
+Decision_Tree,F5,6006,484,0.0805860806,18825,499,actual normal rows predicted as any attack / actual normal rows
+Decision_Tree,F5_PROTO,6006,54,0.0089910090,18825,56,actual normal rows predicted as any attack / actual normal rows
+Decision_Tree,F5_STATE,6006,429,0.0714285714,18825,98,actual normal rows predicted as any attack / actual normal rows
+Decision_Tree,F7,6006,47,0.0078255078,18825,40,actual normal rows predicted as any attack / actual normal rows
+kNN,F5,6006,365,0.0607725608,18825,1795,actual normal rows predicted as any attack / actual normal rows
+kNN,F5_PROTO,6006,54,0.0089910090,18825,1473,actual normal rows predicted as any attack / actual normal rows
+kNN,F5_STATE,6006,273,0.0454545455,18825,1525,actual normal rows predicted as any attack / actual normal rows
+kNN,F7,6006,44,0.0073260073,18825,1473,actual normal rows predicted as any attack / actual normal rows

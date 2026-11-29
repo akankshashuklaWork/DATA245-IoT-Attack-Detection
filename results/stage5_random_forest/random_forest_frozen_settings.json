@@ -1,0 +1,357 @@
+{
+  "frozen_before_test_prediction": true,
+  "frozen_at_utc": "2026-11-25T09:06:08.324663+00:00",
+  "random_seed": 42,
+  "feature_configurations": {
+    "F5": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes"
+    ],
+    "F5_PROTO": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "proto"
+    ],
+    "F5_STATE": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "conn_state"
+    ],
+    "F7": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "proto",
+      "conn_state"
+    ]
+  },
+  "random_forest_settings": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "model_metadata": [
+    {
+      "model": "Random_Forest",
+      "feature_set": "F5",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes"
+      ],
+      "encoded_feature_count": 5,
+      "category_mapping": {},
+      "training_rows": 140812,
+      "training_seconds": 12.604525750008179,
+      "model_path": "models/stage5_random_forest/Random_Forest_F5.joblib",
+      "model_size_bytes": 27510042,
+      "classifier_settings": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "n_estimators": 300,
+      "forest_total_nodes": 1224216,
+      "forest_mean_depth": 36.23,
+      "forest_max_depth": 47,
+      "forest_mean_leaves": 2040.86
+    },
+    {
+      "model": "Random_Forest",
+      "feature_set": "F5_PROTO",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto_icmp",
+        "proto_tcp",
+        "proto_udp"
+      ],
+      "encoded_feature_count": 8,
+      "category_mapping": {
+        "categories": {
+          "proto": [
+            "icmp",
+            "tcp",
+            "udp"
+          ]
+        },
+        "imputation_values": {
+          "proto": "tcp"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 10.503453874989646,
+      "model_path": "models/stage5_random_forest/Random_Forest_F5_PROTO.joblib",
+      "model_size_bytes": 27711961,
+      "classifier_settings": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "n_estimators": 300,
+      "forest_total_nodes": 1248952,
+      "forest_mean_depth": 36.626666666666665,
+      "forest_max_depth": 53,
+      "forest_mean_leaves": 2082.0866666666666
+    },
+    {
+      "model": "Random_Forest",
+      "feature_set": "F5_STATE",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "conn_state"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "conn_state_OTH",
+        "conn_state_REJ",
+        "conn_state_RSTO",
+        "conn_state_RSTOS0",
+        "conn_state_RSTR",
+        "conn_state_RSTRH",
+        "conn_state_S0",
+        "conn_state_S1",
+        "conn_state_S2",
+        "conn_state_S3",
+        "conn_state_SF",
+        "conn_state_SH",
+        "conn_state_SHR"
+      ],
+      "encoded_feature_count": 18,
+      "category_mapping": {
+        "categories": {
+          "conn_state": [
+            "OTH",
+            "REJ",
+            "RSTO",
+            "RSTOS0",
+            "RSTR",
+            "RSTRH",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "SF",
+            "SH",
+            "SHR"
+          ]
+        },
+        "imputation_values": {
+          "conn_state": "S0"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 10.375212624989217,
+      "model_path": "models/stage5_random_forest/Random_Forest_F5_STATE.joblib",
+      "model_size_bytes": 26448748,
+      "classifier_settings": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "n_estimators": 300,
+      "forest_total_nodes": 1193866,
+      "forest_mean_depth": 38.03666666666667,
+      "forest_max_depth": 50,
+      "forest_mean_leaves": 1990.2766666666666
+    },
+    {
+      "model": "Random_Forest",
+      "feature_set": "F7",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto",
+        "conn_state"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto_icmp",
+        "proto_tcp",
+        "proto_udp",
+        "conn_state_OTH",
+        "conn_state_REJ",
+        "conn_state_RSTO",
+        "conn_state_RSTOS0",
+        "conn_state_RSTR",
+        "conn_state_RSTRH",
+        "conn_state_S0",
+        "conn_state_S1",
+        "conn_state_S2",
+        "conn_state_S3",
+        "conn_state_SF",
+        "conn_state_SH",
+        "conn_state_SHR"
+      ],
+      "encoded_feature_count": 21,
+      "category_mapping": {
+        "categories": {
+          "proto": [
+            "icmp",
+            "tcp",
+            "udp"
+          ],
+          "conn_state": [
+            "OTH",
+            "REJ",
+            "RSTO",
+            "RSTOS0",
+            "RSTR",
+            "RSTRH",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "SF",
+            "SH",
+            "SHR"
+          ]
+        },
+        "imputation_values": {
+          "proto": "tcp",
+          "conn_state": "S0"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 9.902003957977286,
+      "model_path": "models/stage5_random_forest/Random_Forest_F7.joblib",
+      "model_size_bytes": 26112565,
+      "classifier_settings": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "n_estimators": 300,
+      "forest_total_nodes": 1182238,
+      "forest_mean_depth": 37.026666666666664,
+      "forest_max_depth": 54,
+      "forest_mean_leaves": 1970.8966666666668
+    }
+  ]
+}

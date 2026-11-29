@@ -1,0 +1,33 @@
+{
+  "generated_at_utc": "2026-11-25T09:15:47.386334+00:00",
+  "study_status": "exploratory/comparative fixed-test figures",
+  "source_files": {
+    "results/stage5_random_forest/combined_three_model_test_comparison.csv": "43fd1813ed7c0c28524ccd69b991b8a79f08b2fa49c16873abd015512de7457a",
+    "results/stage5_random_forest/combined_difficult_class_metrics.csv": "1d745cb34a3b9408fcc79c6755024ffb26c1edf5a2f515297ad41a7c98f2c6c4",
+    "results/stage5_random_forest/random_forest_grouped_importances.csv": "6dead87e3e0ff8b83062f855bb802f81e691cb15e87b3bab1316545793a0d518",
+    "results/stage5_random_forest/random_forest_stability_paired_deltas.csv": "28bb893e2b1b0decf106af340a561d1da6e02b291f9a0fe6c3bf242fb4ffc5ed"
+  },
+  "charts": {
+    "three_model_difficult_recall": {
+      "image": "figures/stage5_random_forest/01_three_model_difficult_recall.png",
+      "companion_data": "figures/stage5_random_forest/01_three_model_difficult_recall_data.csv"
+    },
+    "three_model_macro_false_alarm": {
+      "image": "figures/stage5_random_forest/02_three_model_macro_false_alarm.png",
+      "companion_data": "figures/stage5_random_forest/02_three_model_macro_false_alarm_data.csv"
+    },
+    "three_model_efficiency": {
+      "image": "figures/stage5_random_forest/03_three_model_efficiency.png",
+      "companion_data": "figures/stage5_random_forest/03_three_model_efficiency_data.csv"
+    },
+    "random_forest_grouped_importance": {
+      "image": "figures/stage5_random_forest/04_random_forest_grouped_importance.png",
+      "companion_data": "figures/stage5_random_forest/04_random_forest_grouped_importance_data.csv"
+    },
+    "random_forest_split_stability": {
+      "image": "figures/stage5_random_forest/05_random_forest_split_stability.png",
+      "companion_data": "figures/stage5_random_forest/05_random_forest_split_stability_data.csv"
+    }
+  },
+  "importance_caution": "Random Forest impurity importance is descriptive, can favor variables with more split opportunities, and must not be interpreted causally."
+}

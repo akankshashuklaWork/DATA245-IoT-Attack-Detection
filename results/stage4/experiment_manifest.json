@@ -1,0 +1,633 @@
+{
+  "run_completed_at_utc": "2026-11-25T08:36:10.302640+00:00",
+  "study_status": "exploratory/comparative; fixed test was previously examined in Stage 3",
+  "split": "fixed",
+  "smoke": false,
+  "test_predictions_per_frozen_configuration": 1,
+  "data": {
+    "raw_rows": 211043,
+    "deduplicated_rows": 190474,
+    "dataset_sha256": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974",
+    "split_assignment_sha256": "41f101ad61c3fa7bdc8b7c5f44249200ac01cfc72e74442495483a281dcb5e23",
+    "fixed_split_sizes": {
+      "train": 140812,
+      "validation": 24831,
+      "test": 24831
+    },
+    "actual_training_rows": 140812,
+    "actual_validation_rows": 24831,
+    "actual_test_rows": 24831
+  },
+  "random_seed": 42,
+  "feature_configurations": {
+    "F5": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes"
+    ],
+    "F5_PROTO": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "proto"
+    ],
+    "F5_STATE": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "conn_state"
+    ],
+    "F7": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "src_ip_bytes",
+      "dst_ip_bytes",
+      "proto",
+      "conn_state"
+    ]
+  },
+  "algorithms": [
+    "Decision_Tree",
+    "kNN"
+  ],
+  "preprocessing_fit_scope": "training rows only",
+  "test_policy": "all settings frozen before any Stage 4 test prediction",
+  "frozen_at_utc": "2026-11-25T08:36:06.729345+00:00",
+  "baseline_parity": {
+    "status": "passed_with_documented_numeric_variance",
+    "metric_tolerance": 0.0002,
+    "maximum_prediction_disagreements_per_split": 2,
+    "prediction_disagreement_counts": {
+      "Decision_Tree/test": 0,
+      "Decision_Tree/validation": 0,
+      "kNN/test": 1,
+      "kNN/validation": 2
+    },
+    "prediction_disagreements": [
+      {
+        "model": "kNN",
+        "split": "test",
+        "row_index": 170429,
+        "actual": "scanning",
+        "stage3_predicted": "scanning",
+        "stage4_predicted": "dos"
+      },
+      {
+        "model": "kNN",
+        "split": "validation",
+        "row_index": 156437,
+        "actual": "scanning",
+        "stage3_predicted": "dos",
+        "stage4_predicted": "scanning"
+      },
+      {
+        "model": "kNN",
+        "split": "validation",
+        "row_index": 170015,
+        "actual": "scanning",
+        "stage3_predicted": "scanning",
+        "stage4_predicted": "dos"
+      }
+    ],
+    "maximum_absolute_metric_differences": {
+      "accuracy": 4.040477628775019e-05,
+      "balanced_accuracy": 0.00010716111126551908,
+      "macro_f1": 7.481943015452686e-05,
+      "weighted_f1": 4.104865814402725e-05,
+      "mitm_recall": 4.228187919785853e-07
+    },
+    "variance_note": "The refit uses the recorded current package versions. Tiny floating-point differences in standardized kNN geometry can change near-tied neighbors."
+  },
+  "model_metadata": [
+    {
+      "model": "Decision_Tree",
+      "feature_set": "F5",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes"
+      ],
+      "encoded_feature_count": 5,
+      "category_mapping": {},
+      "training_rows": 140812,
+      "training_seconds": 0.21880279202014208,
+      "model_path": "models/stage4/Decision_Tree_F5.joblib",
+      "model_size_bytes": 105283,
+      "classifier_settings": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "tree_depth": 39,
+      "tree_leaves": 2559
+    },
+    {
+      "model": "kNN",
+      "feature_set": "F5",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes"
+      ],
+      "encoded_feature_count": 5,
+      "category_mapping": {},
+      "training_rows": 140812,
+      "training_seconds": 0.11633279200759716,
+      "model_path": "models/stage4/kNN_F5.joblib",
+      "model_size_bytes": 2530724,
+      "classifier_settings": {
+        "algorithm": "kd_tree",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": 1,
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+      },
+      "knn_reference_rows": 140812
+    },
+    {
+      "model": "Decision_Tree",
+      "feature_set": "F5_PROTO",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto_icmp",
+        "proto_tcp",
+        "proto_udp"
+      ],
+      "encoded_feature_count": 8,
+      "category_mapping": {
+        "categories": {
+          "proto": [
+            "icmp",
+            "tcp",
+            "udp"
+          ]
+        },
+        "imputation_values": {
+          "proto": "tcp"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 0.23487804099568166,
+      "model_path": "models/stage4/Decision_Tree_F5_PROTO.joblib",
+      "model_size_bytes": 100145,
+      "classifier_settings": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "tree_depth": 44,
+      "tree_leaves": 2445
+    },
+    {
+      "model": "kNN",
+      "feature_set": "F5_PROTO",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto_icmp",
+        "proto_tcp",
+        "proto_udp"
+      ],
+      "encoded_feature_count": 8,
+      "category_mapping": {
+        "categories": {
+          "proto": [
+            "icmp",
+            "tcp",
+            "udp"
+          ]
+        },
+        "imputation_values": {
+          "proto": "tcp"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 0.13917200002470054,
+      "model_path": "models/stage4/kNN_F5_PROTO.joblib",
+      "model_size_bytes": 2708604,
+      "classifier_settings": {
+        "algorithm": "auto",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": 1,
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+      },
+      "knn_reference_rows": 140812
+    },
+    {
+      "model": "Decision_Tree",
+      "feature_set": "F5_STATE",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "conn_state"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "conn_state_OTH",
+        "conn_state_REJ",
+        "conn_state_RSTO",
+        "conn_state_RSTOS0",
+        "conn_state_RSTR",
+        "conn_state_RSTRH",
+        "conn_state_S0",
+        "conn_state_S1",
+        "conn_state_S2",
+        "conn_state_S3",
+        "conn_state_SF",
+        "conn_state_SH",
+        "conn_state_SHR"
+      ],
+      "encoded_feature_count": 18,
+      "category_mapping": {
+        "categories": {
+          "conn_state": [
+            "OTH",
+            "REJ",
+            "RSTO",
+            "RSTOS0",
+            "RSTR",
+            "RSTRH",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "SF",
+            "SH",
+            "SHR"
+          ]
+        },
+        "imputation_values": {
+          "conn_state": "S0"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 0.26564345898805186,
+      "model_path": "models/stage4/Decision_Tree_F5_STATE.joblib",
+      "model_size_bytes": 94841,
+      "classifier_settings": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "tree_depth": 40,
+      "tree_leaves": 2314
+    },
+    {
+      "model": "kNN",
+      "feature_set": "F5_STATE",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "conn_state"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "conn_state_OTH",
+        "conn_state_REJ",
+        "conn_state_RSTO",
+        "conn_state_RSTOS0",
+        "conn_state_RSTR",
+        "conn_state_RSTRH",
+        "conn_state_S0",
+        "conn_state_S1",
+        "conn_state_S2",
+        "conn_state_S3",
+        "conn_state_SF",
+        "conn_state_SH",
+        "conn_state_SHR"
+      ],
+      "encoded_feature_count": 18,
+      "category_mapping": {
+        "categories": {
+          "conn_state": [
+            "OTH",
+            "REJ",
+            "RSTO",
+            "RSTOS0",
+            "RSTR",
+            "RSTRH",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "SF",
+            "SH",
+            "SHR"
+          ]
+        },
+        "imputation_values": {
+          "conn_state": "S0"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 0.11046304099727422,
+      "model_path": "models/stage4/kNN_F5_STATE.joblib",
+      "model_size_bytes": 1284962,
+      "classifier_settings": {
+        "algorithm": "auto",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": 1,
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+      },
+      "knn_reference_rows": 140812
+    },
+    {
+      "model": "Decision_Tree",
+      "feature_set": "F7",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto",
+        "conn_state"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto_icmp",
+        "proto_tcp",
+        "proto_udp",
+        "conn_state_OTH",
+        "conn_state_REJ",
+        "conn_state_RSTO",
+        "conn_state_RSTOS0",
+        "conn_state_RSTR",
+        "conn_state_RSTRH",
+        "conn_state_S0",
+        "conn_state_S1",
+        "conn_state_S2",
+        "conn_state_S3",
+        "conn_state_SF",
+        "conn_state_SH",
+        "conn_state_SHR"
+      ],
+      "encoded_feature_count": 21,
+      "category_mapping": {
+        "categories": {
+          "proto": [
+            "icmp",
+            "tcp",
+            "udp"
+          ],
+          "conn_state": [
+            "OTH",
+            "REJ",
+            "RSTO",
+            "RSTOS0",
+            "RSTR",
+            "RSTRH",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "SF",
+            "SH",
+            "SHR"
+          ]
+        },
+        "imputation_values": {
+          "proto": "tcp",
+          "conn_state": "S0"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 0.2994123749958817,
+      "model_path": "models/stage4/Decision_Tree_F7.joblib",
+      "model_size_bytes": 88394,
+      "classifier_settings": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "tree_depth": 44,
+      "tree_leaves": 2194
+    },
+    {
+      "model": "kNN",
+      "feature_set": "F7",
+      "input_columns": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto",
+        "conn_state"
+      ],
+      "encoded_feature_names": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto_icmp",
+        "proto_tcp",
+        "proto_udp",
+        "conn_state_OTH",
+        "conn_state_REJ",
+        "conn_state_RSTO",
+        "conn_state_RSTOS0",
+        "conn_state_RSTR",
+        "conn_state_RSTRH",
+        "conn_state_S0",
+        "conn_state_S1",
+        "conn_state_S2",
+        "conn_state_S3",
+        "conn_state_SF",
+        "conn_state_SH",
+        "conn_state_SHR"
+      ],
+      "encoded_feature_count": 21,
+      "category_mapping": {
+        "categories": {
+          "proto": [
+            "icmp",
+            "tcp",
+            "udp"
+          ],
+          "conn_state": [
+            "OTH",
+            "REJ",
+            "RSTO",
+            "RSTOS0",
+            "RSTR",
+            "RSTRH",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "SF",
+            "SH",
+            "SHR"
+          ]
+        },
+        "imputation_values": {
+          "proto": "tcp",
+          "conn_state": "S0"
+        }
+      },
+      "training_rows": 140812,
+      "training_seconds": 0.13274345800164156,
+      "model_path": "models/stage4/kNN_F7.joblib",
+      "model_size_bytes": 1337632,
+      "classifier_settings": {
+        "algorithm": "auto",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": 1,
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+      },
+      "knn_reference_rows": 140812
+    }
+  ],
+  "package_versions": {
+    "python": "3.12.15",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.6.0"
+  },
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "processor": "arm",
+    "logical_cpu_count": 14
+  },
+  "command": "src/07_feature_ablation.py --split fixed --output-dir results/stage4 --model-dir models/stage4",
+  "protected_artifact_sha256_before_and_after": {
+    "data/train_test_network.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974",
+    "results/fixed_split_assignments.csv": "41f101ad61c3fa7bdc8b7c5f44249200ac01cfc72e74442495483a281dcb5e23",
+    "results/baseline_metrics.csv": "b34a85032925a79a42559452c205ae3e46f92cc88a109192e3f7ad8d53ae1d26",
+    "models/Decision_Tree_five_features.joblib": "02c8d4f04e511105b4b2cef650aaf41f7abfaa95807d6a00811a26ec1f089140",
+    "models/kNN_five_features.joblib": "dbb5d1d839d49695fb1764a5f8eb3ab060a38b0fe69066ca078e4d5727e5f3b0",
+    "presentation/DATA245_IoT_Midterm_12_Slides.pptx": "2f3db65b7a654e34f7457fbf25f72a239457a63e4a90078a6db3cc514339fd9f"
+  },
+  "outputs": {
+    "metrics": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/ablation_metrics.csv",
+    "classwise_metrics": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/ablation_classwise_metrics.csv",
+    "predictions": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/ablation_predictions.csv",
+    "frozen_settings": "/Users/akanksha/Documents/ML course project/DATA245-IoT-Attack-Detection-main/results/stage4/frozen_settings.json"
+  }
+}
