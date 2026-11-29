@@ -27,7 +27,7 @@ A reproducible feature-ablation study using the **UNSW ToN-IoT network dataset**
 ### Contents
 
 1. [Research motivation and questions](#1-research-motivation-and-questions)
-2. [Dataset and the five input features](#2-dataset-and-the-five-input-features)
+2. [Dataset and the 5-vs-7 feature design](#2-dataset-and-the-5-vs-7-feature-design)
 3. [How the pipeline works](#3-how-the-pipeline-works)
 4. [Repository structure](#4-repository-structure)
 5. [Set up and run the project](#5-set-up-and-run-the-project)
@@ -70,7 +70,7 @@ We are **not proposing a new ML algorithm**. Our contribution is a carefully sco
 
 ---
 
-## 2. Dataset and the five input features
+## 2. Dataset and the 5-vs-7 feature design
 
 ### Dataset origin and scope
 
@@ -122,6 +122,19 @@ MITM makes up approximately **0.49%** of the original data. However, rarity alon
 
 The baseline intentionally **does not** use `proto`, `conn_state`, IP addresses, ports, timestamps, the `label` column, neural embeddings, or other target-derived variables as predictors. The purpose is to understand what these **five features alone** can and cannot detect.
 
+### Controlled feature configurations
+
+Stage 4 and Stage 5 keep the five-feature baseline and add only the two prespecified categorical fields below. This creates a controlled ablation: each model is evaluated on the same rows and split while only its allowed inputs change.
+
+| Configuration | Input features | Count |
+|---|---|---:|
+| `F5` | Five numerical baseline features | 5 |
+| `F5_PROTO` | F5 + `proto` | 6 |
+| `F5_STATE` | F5 + `conn_state` | 6 |
+| `F7` | F5 + `proto` + `conn_state` | 7 |
+
+`proto` identifies the network protocol and `conn_state` describes the connection state. Both are imputed and one-hot encoded using training data only. The feature whitelist excludes target, address, port, timestamp, identifier, and unlisted columns.
+
 ### What is feature-pattern diversity?
 
 Two rows have the same *five-feature pattern* when all five selected predictor values are identical. After full-row deduplication:
@@ -170,6 +183,16 @@ Separate experiment:
 Stage 3D: Repeat group-disjoint splitting 10 times,
           refit both models, measure split-to-split variability
 
+            |
+            v
+Stage 4: Compare Decision Tree and kNN on
+         F5, F5_PROTO, F5_STATE, and F7
+
+            |
+            v
+Stage 5: Run the same four configurations with Random Forest,
+         compare all three algorithms, and repeat matched sensitivity checks
+
 Last step: Read saved CSV results and generate presentation charts
 ```
 
@@ -213,7 +236,7 @@ DATA245_IoT_Complete_Modular_Project/
 |   |-- make_presentation_charts.py # Read saved outputs and export charts
 |   `-- run_all.py                  # Run the scripts in order
 |
-|-- docs/                           # Stage 4 methods and execution report
+|-- docs/                           # Stage 4 methods and Stage 5 forest report
 |-- results/stage4/                 # Stage 4 metrics, predictions, manifests
 |-- diagnostics/                    # Error analysis and repeated-split outputs
 |-- models/stage4/                  # Eight Stage 4 fitted pipelines
@@ -223,7 +246,7 @@ DATA245_IoT_Complete_Modular_Project/
 |-- figures/stage5_random_forest/   # Three-model and forest charts
 |-- presentation_charts/            # Recreated plots + numerical chart tables
 |-- presentation/                   # 12-slide midterm .pptx
-|-- tests/                          # Saved-output verification script
+|-- tests/                          # Baseline integrity and Stage 4/5 acceptance tests
 `-- archive_original_scripts/       # Original combined scripts for traceability
 ```
 
@@ -249,11 +272,11 @@ Dependencies are listed in `requirements.txt`, including pandas, NumPy, scikit-l
 **Option 2: Clone the team's GitHub repository:**
 
 ```bash
-git clone https://github.com/OWNER/DATA245-IoT-Attack-Detection.git
+git clone https://github.com/akankshashuklaWork/DATA245-IoT-Attack-Detection.git
 cd DATA245-IoT-Attack-Detection
 ```
 
-Replace `OWNER` with the actual repository owner. **Do not execute `git init` or `git add .` in your Mac home folder (`~`).** Always verify your current directory with `pwd`.
+**Do not execute `git init` or `git add .` in your Mac home folder (`~`).** Always verify your current directory with `pwd`.
 
 ### Step B - Open Terminal in the extracted project folder (macOS)
 
@@ -574,6 +597,18 @@ Random Forest was evaluated with the same four feature sets and fixed samples. T
 
 The ten-seed study supports positive mean gains from categorical context, but ransomware and XSS remain split-sensitive. See [`docs/STAGE5_RANDOM_FOREST.md`](docs/STAGE5_RANDOM_FOREST.md) for the full comparison and rationale.
 
+### Final three-model comparison and conclusion
+
+The table below compares the strongest **fixed-test** feature configuration for each algorithm. These numbers summarize the completed comparison; they do not replace the validation-led selection rule.
+
+| Model / strongest fixed-test configuration | Accuracy | Macro-F1 | MITM recall | Ransomware recall | XSS recall | Normal-to-attack FPR |
+|---|---:|---:|---:|---:|---:|---:|
+| Decision Tree / F7 | 97.45% | 93.85% | 68.46% | 100.00% | 85.36% | 0.78% |
+| kNN / F7 | 92.27% | 88.79% | 68.46% | 38.72% | 86.83% | 0.73% |
+| Random Forest / F7 | **97.65%** | **94.56%** | **74.50%** | **100.00%** | **86.18%** | **0.67%** |
+
+**Conclusion:** Adding `proto` and `conn_state` generally improves macro-F1, ransomware/XSS recall, and false-alarm behavior over the five-feature baseline. Random Forest provides the strongest overall performance of the three algorithms. The primary recommendation remains **Random Forest F5_PROTO**, because it was selected from validation performance; **Random Forest F7** is the strongest exploratory fixed-test configuration and should be presented as the secondary candidate. Independent temporal, device, or network-environment data is required before making a confirmatory deployment claim.
+
 ---
 
 ## 8. Presentation charts and their source code
@@ -651,31 +686,14 @@ Stage 4 completed the targeted `proto`/`conn_state` ablation, and Stage 5 added 
 
 ## 11. GitHub collaboration for five members
 
-One shared repository is enough. The first upload can contain the full current project; the other members then clone it, review it, and make **genuine improvements** in separate branches. GitHub commits should reflect real work, not artificial changes made only to show activity.
+The shared repository is [akankshashuklaWork/DATA245-IoT-Attack-Detection](https://github.com/akankshashuklaWork/DATA245-IoT-Attack-Detection). Team members should clone it, review it, and make **genuine improvements** in separate branches. GitHub commits should reflect real work, not artificial changes made only to show activity.
 
-### Repository owner: initial push
-
-From the **project folder**, not from `~`:
+The repository is already initialized and connected to GitHub. Do **not** run `git init` or add another `origin` remote. To inspect an existing checkout, run:
 
 ```bash
-pwd
-# Confirm the output is your DATA245 project directory.
-
-git init -b main
-git add README.md RUN_ORDER.txt requirements.txt src tests
-# Add only other folders/files you intend to publish after reviewing them.
 git status
-git commit -m "Initial DATA245 project with modular experiments"
+git remote -v
 ```
-
-Create an empty GitHub repository, then connect it:
-
-```bash
-git remote add origin https://github.com/OWNER/DATA245-IoT-Attack-Detection.git
-git push -u origin main
-```
-
-Replace `OWNER` with your GitHub username. If the repository has already been initialized or connected, **do not repeat** the setup commands; use `git status` to inspect your current state.
 
 **Before making a public repository:** Verify the ToN-IoT dataset's redistribution terms and check whether any files contain secrets or personal information. The bundled dataset is approximately 30 MB; GitHub can technically accept it, but sharing a download link and excluding raw data from Git may be preferable depending on the dataset terms and team workflow. Never commit `.venv/`, passwords, API keys, `.env` files, or unnecessary system files.
 
@@ -684,7 +702,7 @@ Replace `OWNER` with your GitHub username. If the repository has already been in
 After accepting a GitHub collaborator invitation:
 
 ```bash
-git clone https://github.com/OWNER/DATA245-IoT-Attack-Detection.git
+git clone https://github.com/akankshashuklaWork/DATA245-IoT-Attack-Detection.git
 cd DATA245-IoT-Attack-Detection
 
 git switch -c feature/evaluation-tests
