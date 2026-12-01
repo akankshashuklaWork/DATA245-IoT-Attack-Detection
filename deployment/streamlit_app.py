@@ -402,13 +402,35 @@ with tab_batch:
 
 # ------------------------------ Model results ------------------------------ #
 with tab_results:
-    st.write(
-        "Saved results from the Stage 5 experiment. Four feature configurations were "
-        "trained on the same rows and split. **F5_PROTO** was chosen because it scored best "
-        "on validation; **F7** produced the best exploratory test result."
-    )
     metrics = load_metrics()
     if metrics is not None:
+        st.subheader("Recommended model")
+        st.success(
+            "**Random Forest F5_PROTO** was selected using the validation split. It gives the "
+            "strongest overall validation performance while keeping the normal-traffic "
+            "false-alarm rate low. F7 is retained as an exploratory comparison."
+        )
+
+        recommended = metrics[metrics["feature_set"] == "F5_PROTO"].set_index("split")
+        if {"validation", "test"} <= set(recommended.index):
+            validation_row = recommended.loc["validation"]
+            test_row = recommended.loc["test"]
+            cards = st.columns(4)
+            summary_metrics = [
+                ("Accuracy", "accuracy", "Share of all records classified correctly."),
+                ("Macro-F1", "macro_f1", "Average F1 score across all 10 classes, giving every class equal weight."),
+                ("MITM recall", "mitm_recall", "Share of real man-in-the-middle records detected correctly."),
+                ("False-alarm rate", "normal_to_attack_fpr", "Share of normal records incorrectly flagged as attacks. Lower is better."),
+            ]
+            for card, (label, column, help_text) in zip(cards, summary_metrics):
+                card.metric(
+                    label,
+                    f"{validation_row[column]:.1%}",
+                    f"Test: {test_row[column]:.1%}",
+                    delta_color="off",
+                    help=f"Validation value shown first. {help_text}",
+                )
+
         view = metrics[["feature_set", "split", "accuracy", "macro_f1", "mitm_recall", "normal_to_attack_fpr",
                         "input_feature_count", "ms_per_1000_single_run"]].rename(columns={
             "feature_set": "Configuration", "split": "Split", "accuracy": "Accuracy",
@@ -416,22 +438,76 @@ with tab_results:
             "normal_to_attack_fpr": "False-alarm rate (normal)",
             "input_feature_count": "Input fields", "ms_per_1000_single_run": "ms per 1,000 rows",
         })
-        st.dataframe(
-            view.style.format({c: "{:.3f}" for c in ["Accuracy", "Macro-F1", "MITM recall",
-                                                     "False-alarm rate (normal)"]}
-                              | {"ms per 1,000 rows": "{:.1f}"}),
-            width="stretch", hide_index=True,
-        )
-        st.caption("Source: results/stage5_random_forest/random_forest_metrics.csv (validation and test, 24,831 rows each).")
 
-    figures = [
-        ("01_three_model_difficult_recall.png", "Recall on difficult classes: Decision Tree vs kNN vs Random Forest"),
-        ("02_three_model_macro_false_alarm.png", "Macro-F1 and false-alarm rate"),
-        ("04_random_forest_grouped_importance.png", "Random Forest feature importance"),
-        ("05_random_forest_split_stability.png", "Stability across 10 repeated splits"),
-    ]
-    fig_cols = st.columns(2)
-    for i, (file, caption) in enumerate(figures):
-        path = FIGURES_DIR / file
-        if path.exists():
-            fig_cols[i % 2].image(str(path), caption=caption, width="stretch")
+        st.caption(
+            "The large value on each card is the validation result used for model selection; "
+            "the smaller value is the final held-out test result."
+        )
+
+        overview_tab, recall_tab, alarm_tab, importance_tab, stability_tab = st.tabs([
+            "Overview",
+            "Class recall",
+            "False alarms",
+            "Feature importance",
+            "Stability",
+        ])
+
+        with overview_tab:
+            st.markdown("#### Complete Random Forest comparison")
+            st.write(
+                "All four configurations use the same Random Forest algorithm. They differ "
+                "only in which input fields are provided to the model."
+            )
+            st.dataframe(
+                view.style.format({c: "{:.3f}" for c in ["Accuracy", "Macro-F1", "MITM recall",
+                                                         "False-alarm rate (normal)"]}
+                                  | {"ms per 1,000 rows": "{:.1f}"}),
+                width="stretch", hide_index=True,
+            )
+            st.caption(
+                "Source: results/stage5_random_forest/random_forest_metrics.csv "
+                "(validation and test, 24,831 rows each)."
+            )
+
+        result_sections = [
+            (
+                recall_tab,
+                "Recall on difficult classes",
+                "01_three_model_difficult_recall.png",
+                "Higher bars are better. This chart focuses on MITM, ransomware, and XSS "
+                "because they were the most difficult or split-sensitive classes; all 10 "
+                "classes are still included in the overall metrics.",
+            ),
+            (
+                alarm_tab,
+                "Macro-F1 versus false alarms",
+                "02_three_model_macro_false_alarm.png",
+                "The strongest models appear toward the upper-left: higher Macro-F1 and fewer "
+                "normal records incorrectly flagged as attacks.",
+            ),
+            (
+                importance_tab,
+                "Random Forest feature importance",
+                "04_random_forest_grouped_importance.png",
+                "Longer bars mean the saved Random Forest used that input more often when "
+                "making splits. Importance is descriptive, not proof that a feature causes an attack.",
+            ),
+            (
+                stability_tab,
+                "Stability across 10 repeated splits",
+                "05_random_forest_split_stability.png",
+                "Values near zero mean a configuration behaved similarly to F5. Large positive "
+                "or negative changes show that recall depended strongly on the particular data split.",
+            ),
+        ]
+        for section, title, file_name, explanation in result_sections:
+            with section:
+                st.markdown(f"#### {title}")
+                st.write(explanation)
+                path = FIGURES_DIR / file_name
+                if path.exists():
+                    st.image(str(path), width="stretch")
+                else:
+                    st.info("This saved figure is not available in the deployment package.")
+    else:
+        st.info("The saved Stage 5 metrics are not available in the deployment package.")
