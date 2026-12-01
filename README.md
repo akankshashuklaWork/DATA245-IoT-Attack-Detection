@@ -244,6 +244,7 @@ DATA245_IoT_Complete_Modular_Project/
 |-- results/stage5_random_forest/   # Forest predictions, comparisons, stability
 |-- models/stage5_random_forest/    # Four saved 300-tree pipelines
 |-- figures/stage5_random_forest/   # Three-model and forest charts
+|-- deployment/                     # Streamlit app, samples, pinned dependencies
 |-- presentation_charts/            # Recreated plots + numerical chart tables
 |-- presentation/                   # 12-slide midterm .pptx
 |-- tests/                          # Baseline integrity and Stage 4/5 acceptance tests
@@ -407,6 +408,17 @@ python -m pytest -q tests/test_stage5_random_forest.py
 ```
 
 The forest is deliberately untuned: 300 Gini trees, `max_features="sqrt"`, no class weighting, and random seed 42. Any later weighting or tuning must be validation-only and reported separately.
+
+### Step I - Run the Streamlit demonstration
+
+The Streamlit app loads the saved Random Forest pipelines; it does not retrain or read the full dataset. F5_PROTO is the validation-selected default, and F7 is available as an optional comparison.
+
+```bash
+python -m pip install -r deployment/requirements.txt
+streamlit run deployment/streamlit_app.py
+```
+
+The app supports a single held-out example, custom inputs, and batch CSV upload. Deployment instructions and input schemas are documented in [`deployment/README.md`](deployment/README.md). This remains a research demonstration for already-calculated network-flow features, not a live traffic monitor or production intrusion-detection system.
 
 ---
 
